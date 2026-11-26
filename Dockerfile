@@ -5,11 +5,11 @@ WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1
 
 # npmで依存関係をインストール
-COPY apps/package*.json ./
+COPY src/package*.json ./
 RUN npm ci
 
 # Next.jsのソースコードをコピー
-COPY apps/ ./
+COPY src/ ./
 
 # Next.jsを静的ファイルとしてビルド
 RUN npm run build
