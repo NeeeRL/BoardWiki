@@ -1,26 +1,250 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  /* Figma の書き出し画像から推定した共通値。 */
+  --color-page: #fff;
+  --color-surface: #d7d7d7;
+  --color-border: #a6a6a6;
+  --color-heading: #414141;
+  --color-text: #171717;
+  --color-link: #2148c7;
+  --color-banner-end: #080808;
+  --font-body: Arial, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  --font-size-heading: 2rem;
+  --site-width: 56.25rem;
+  --site-gutter: clamp(1rem, 3vw, 2rem);
+  --header-height: 3.375rem;
+  --brand-size: 2.5rem;
+  --banner-height: clamp(3rem, 7vw, 6rem);
+  --column-template: 2fr 4fr 2.9fr;
+  --panel-padding: 0.75rem;
+  --section-gap: 1.25rem;
+  --placeholder-ratio: 4 / 3;
+  --card-ratio: 4 / 3;
+  --color-play-screen: #000;
+  --play-screen-ratio: 4 / 3;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-page);
+  color: var(--color-text);
+  font-family: var(--font-body);
+}
+
+h1 {
+  font-size: var(--font-size-heading);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+h2 {
+  font-weight: 700;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-link);
+  outline-offset: 2px;
+}
+
+.site-container {
+  width: min(calc(100% - var(--site-gutter) * 2), var(--site-width));
+  margin-inline: auto;
+}
+
+.site-header {
+  background: var(--color-page);
+  border-block-end: 1px solid var(--color-border);
+}
+
+.site-brand {
+  display: inline-flex;
+  min-height: var(--header-height);
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+}
+
+.site-brand-mark {
+  width: var(--brand-size);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--color-surface);
+}
+
+.site-footer {
+  border-block-start: 1px solid var(--color-border);
+  padding-block: var(--panel-padding);
+}
+
+.text-link,
+.site-footer a,
+.wiki-navigation a {
+  color: var(--color-link);
+  text-decoration: underline;
+}
+
+.wiki-banner {
+  height: var(--banner-height);
+  background: linear-gradient(var(--color-surface), var(--color-banner-end));
+}
+
+.wiki-grid {
+  display: grid;
+  grid-template-columns: var(--column-template);
+  min-height: 65vh;
+  border-block-start: clamp(1rem, 3vw, 3.75rem) solid var(--color-surface);
+  background: var(--color-surface);
+}
+
+.wiki-menu,
+.wiki-content,
+.wiki-sidebar {
+  min-width: 0;
+}
+
+.wiki-content {
+  display: grid;
+  align-content: start;
+  gap: var(--section-gap);
+  padding: var(--panel-padding);
+  border-inline: 1px solid var(--color-border);
+  overflow-wrap: anywhere;
+}
+
+.wiki-sidebar {
+  align-self: center;
+}
+
+.panel-heading {
+  padding: 0.25rem var(--panel-padding);
+  background: var(--color-heading);
+  color: var(--color-page);
+}
+
+.wiki-navigation,
+.content-placeholder,
+.game-panel {
+  background: var(--color-page);
+}
+
+.wiki-navigation li {
+  border-block-end: 1px solid var(--color-border);
+}
+
+.wiki-navigation a {
+  display: block;
+  padding: 0.25rem var(--panel-padding);
+}
+
+.wiki-content > .wiki-navigation {
+  padding: var(--panel-padding);
+}
+
+.wiki-content > .wiki-navigation .panel-heading {
+  background: var(--color-surface);
+  color: var(--color-text);
+  text-align: center;
+}
+
+.content-placeholder {
+  aspect-ratio: var(--placeholder-ratio);
+}
+
+.game-panel {
+  padding: var(--panel-padding);
+}
+
+.game-panel > h2 {
+  margin-block-end: 0.5rem;
+  background: var(--color-surface);
+  padding: 0.25rem;
+  text-align: center;
+}
+
+.game-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 6rem), 1fr));
+  gap: 0.5rem;
+}
+
+.game-card {
+  height: 100%;
+  background: var(--color-surface);
+  padding: 0.5rem;
+  overflow-wrap: anywhere;
+}
+
+.game-card a:hover {
+  text-decoration: underline;
+}
+
+.game-card-image {
+  position: relative;
+  aspect-ratio: var(--card-ratio);
+  margin-block-end: 0.5rem;
+  background: var(--color-page);
+}
+
+.button {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-self: start;
+  padding: 0.5rem var(--panel-padding);
+  background: var(--color-heading);
+  color: var(--color-page);
+}
+
+.button:hover {
+  text-decoration: underline;
+}
+
+.button:disabled {
+  cursor: default;
+  opacity: 0.65;
+  text-decoration: none;
+}
+
+.wiki-sidebar .button {
+  display: flex;
+  justify-content: end;
+}
+
+.simple-page {
+  display: grid;
+  gap: var(--section-gap);
+  padding-block: var(--site-gutter);
+}
+
+.play-screen {
+  display: grid;
+  place-content: center;
+  gap: var(--panel-padding);
+  aspect-ratio: var(--play-screen-ratio);
+  padding: var(--panel-padding);
+  background: var(--color-play-screen);
+  color: var(--color-page);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+@theme {
+  --breakpoint-wiki: 48rem;
+}
+
+@variant max-wiki {
+  .wiki-grid {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: auto;
+  }
+
+  .wiki-content {
+    grid-row: 1;
+    border-inline: 0;
+  }
+
+  .wiki-sidebar:empty {
+    display: none;
+  }
 }

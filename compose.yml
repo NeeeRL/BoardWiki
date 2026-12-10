@@ -3,7 +3,29 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+      target: production
     ports:
-      - "80:80"
+      - "${BOARDWIKI_PORT:-80}:80"
     restart: unless-stopped
 
+  dev:
+    profiles: [dev]
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: dev
+    ports:
+      - "${BOARDWIKI_DEV_PORT:-3000}:3000"
+    volumes:
+      - ./src:/app/src
+      - ./public:/app/public
+      - ./package.json:/app/package.json:ro
+      - ./pnpm-lock.yaml:/app/pnpm-lock.yaml:ro
+      - ./next.config.ts:/app/next.config.ts:ro
+      - ./postcss.config.mjs:/app/postcss.config.mjs:ro
+      - ./tsconfig.json:/app/tsconfig.json:ro
+      - ./eslint.config.mjs:/app/eslint.config.mjs:ro
+      - dev_next:/app/.next
+
+volumes:
+  dev_next:
